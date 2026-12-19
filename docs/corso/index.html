@@ -297,6 +297,16 @@ a.chip{text-decoration:none;color:inherit}a.kw{cursor:pointer;transition:transfo
 .vcta{background:var(--hot);border:3px solid var(--black);border-radius:26px;box-shadow:8px 10px 0 var(--black);padding:30px 26px;text-align:center;max-width:900px;animation:pop .45s}
 .vcta h2{font-size:clamp(1.8rem,5vw,3rem);max-width:16ch;margin:0 auto 10px}.vcta .lead{margin:0 auto 22px;color:#222}.vcta .row{justify-content:center}.vcta .btn.alt:hover{background:#fff}
 .vcta[hidden],#hrow[hidden]{display:none}
+.cb{margin:26px auto 0;padding-top:22px;border-top:3px dashed var(--black);max-width:640px}
+.cbt{font-weight:800;font-size:1.05rem;margin:0 0 14px}
+.cbo{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:16px}
+.cbp{position:relative;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border:2px solid var(--black);border-radius:999px;cursor:pointer;font-weight:700;font-size:.95rem;background:#fff;transition:background .15s,transform .15s}
+.cbp small{font-weight:600;color:var(--muted)}
+.cbp:hover{transform:translateY(-2px);box-shadow:0 3px 0 var(--black)}
+.cbp input{position:absolute;opacity:0;pointer-events:none}
+.cbp:has(input:checked){background:var(--yellow)}
+.cbp:has(input:focus-visible){outline:3px solid var(--black);outline-offset:2px}
+.cbm{min-height:1.4em;margin:12px 0 0;font-weight:700}
 .h-cta:has(.vcta:not([hidden])){justify-self:stretch}.vcta{margin-inline:auto}
 footer{padding:28px 0 100px;font-size:.8rem;font-weight:600}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
@@ -732,7 +742,7 @@ html.snap-on .snap{display:block}
           <div class="gr"><input id="g_email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="La tua email" maxlength="200"><button class="btn" type="submit">Richiedi</button></div></div>
         <div class="gs" data-s="2" hidden><label class="gt" for="g_name">Il tuo nome</label>
           <div class="gr"><input id="g_name" name="name" autocomplete="name" placeholder="Nome" maxlength="120"><button class="btn" type="submit">Invia</button></div></div>
-        <div class="gs" data-s="3" hidden><label class="gt" for="g_phone">Ultimo step! Ci assicureremo che ti arrivi il regalo!</label>
+        <div class="gs" data-s="3" hidden><label class="gt" for="g_phone">Ultimo step! Il regalo ti arriva via email tra pochi minuti</label>
           <div class="gr"><span class="pfx">+39</span><input id="g_phone" name="phone" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="Il tuo numero" maxlength="20"><button class="btn" type="submit">Invia</button></div></div>
         <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <p class="lerr" id="gerr" role="alert"></p>
@@ -745,6 +755,16 @@ html.snap-on .snap{display:block}
         <h2>Pronta a fare il <span class="mark y">level up</span>?</h2>
         <p class="lead">Scrivici su WhatsApp per prenotare una call gratuita: ne parliamo insieme, senza impegno.</p>
         <div class="row"><a class="btn book wa" href="#">Scrivici su WhatsApp</a><a class="btn alt apply" href="#">Richiedi la call gratuita</a></div>
+        <div class="cb" id="cb">
+          <p class="cbt">Ancora indecisa? Scegli l'orario in cui vuoi essere ricontattata</p>
+          <div class="cbo" role="radiogroup" aria-label="Orario in cui vuoi essere ricontattata">
+            <label class="cbp"><input type="radio" name="cbslot" value="1"><span>Mattina <small>8–11</small></span></label>
+            <label class="cbp"><input type="radio" name="cbslot" value="2"><span>Pomeriggio <small>11–16</small></span></label>
+            <label class="cbp"><input type="radio" name="cbslot" value="3"><span>Sera <small>16–24</small></span></label>
+          </div>
+          <button class="btn" id="cbgo" type="button">Richiedi la chiamata</button>
+          <p class="cbm" id="cbm" role="status"></p>
+        </div>
       </div>
       <div class="row" id="hrow">
         <a class="btn book wa" href="#">Chiedi info per la tua call <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -1033,7 +1053,7 @@ document.documentElement.classList.add("js");
     // dati per la Conversions API del portale; i campi vuoti non si mandano
     var fbp=cookie("_fbp"),fbc=cookie("_fbc")||FBC,eid="";try{eid=crypto.randomUUID()}catch(e){}
     if(fbp)body.fbp=fbp;if(fbc)body.fbc=fbc;body.pageUrl=location.href;if(eid)body.eventId=eid;
-    return fetch(LEAD_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})
+    return fetch(LEAD_API,{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})
       .then(function(r){
         if(r.status===400)return r.json().catch(function(){return{}}).then(function(j){var m=String([].concat(j&&j.message||"").join(" ")).toLowerCase();
           return{bad:/phone|telefono/.test(m)?"phone":/email/.test(m)?"email":/name|nome/.test(m)?"name":"?"}});
@@ -1091,6 +1111,21 @@ document.documentElement.classList.add("js");
   function endReveal(){if(!vcta.hidden)return;vcta.hidden=false;document.getElementById("hrow").hidden=true;try{localStorage.setItem("ulu_end","1")}catch(e){}}
   try{if(localStorage.getItem("ulu_end")&&seen)endReveal()}catch(e){}
   function nearEnd(t,d){if(seen&&d&&d-t<=END_SEC)endReveal()}
+  /* richiamata: sceglie il turno in cui vuole essere ricontattata, il portale avvisa la setter di quel turno */
+  var CB_NAME={1:"la mattina (8–11)",2:"il pomeriggio (11–16)",3:"la sera (16–24)"},cbgo=document.getElementById("cbgo"),cbm=document.getElementById("cbm");
+  function cbDone(slot){cbm.textContent="Perfetto! Ti chiamiamo "+CB_NAME[slot]+".";cbgo.disabled=true;cbgo.textContent="Richiesta inviata ✓"}
+  try{var cbs=localStorage.getItem("ulu_cb");if(cbs&&CB_NAME[cbs]&&seen){document.querySelector('input[name="cbslot"][value="'+cbs+'"]').checked=true;cbDone(cbs)}}catch(e){}
+  cbgo.addEventListener("click",function(){
+    var c=document.querySelector('input[name="cbslot"]:checked');
+    if(!c){cbm.textContent="Scegli prima una fascia oraria.";return}
+    if(!lead||!lead.name||!lead.email||!lead.phone){cbm.textContent="Compila prima il form: clicca su «Richiedi la call gratuita».";return}
+    var slot=+c.value,body={name:lead.name,email:lead.email,phone:lead.phone,callbackSlot:slot};
+    cbgo.disabled=true;cbgo.textContent="Invio…";cbm.textContent="";
+    function fail(){cbgo.disabled=false;cbgo.textContent="Richiedi la chiamata";cbm.textContent="Non siamo riusciti a inviare la richiesta. Riprova, oppure scrivici su WhatsApp."}
+    function ok(){try{localStorage.setItem("ulu_cb",String(slot))}catch(e){}cbDone(slot)}
+    // un secondo tentativo se la rete balbetta (il server può essere in pausa)
+    function go(n){sendLead(body).then(function(o){if(o.bad)fail();else ok()}).catch(function(){if(n>0)setTimeout(function(){go(n-1)},1500);else fail()})}
+    go(1)});
   /* player: al WATCH_PCT si ferma e propone il regalo; finché non lascia i dati non si va avanti */
   document.getElementById("play").addEventListener("click",function(){
     if(!seen)wake();

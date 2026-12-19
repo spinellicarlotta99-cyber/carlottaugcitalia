@@ -63,3 +63,5 @@ Dopo ogni prova riapri l'URL con `reset=1`.
 - Il video arriva da Bunny: `localhost` deve essere tra gli "Allowed domains" della libreria Bunny Stream, altrimenti il player resta nero.
 - Su telefono conviene provare direttamente il sito online in una finestra in incognito: https://carlottaugcitalia.com/corso/?src=adv&videoID=1 (crea un lead vero nel portale).
 - Tutto ciò che si fa su `main` va online in un paio di minuti con GitHub Pages.
+
+In fondo al blocco "Pronta a fare il level up?" c'è "Ancora indecisa?": scegli una fascia (mattina, pomeriggio, sera) e premi "Richiedi la chiamata". Il form manda al portale gli stessi dati della lead più `callbackSlot` (1, 2 o 3). Nel terminale di `scripts/dev-corso.py` lo vedi stampato. Con `end=9999` il blocco compare subito.
