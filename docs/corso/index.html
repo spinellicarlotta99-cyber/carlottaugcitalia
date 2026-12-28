@@ -588,6 +588,7 @@ html.snap-on .snap{display:block}
 .aph.clear img{filter:none;transform:none}
 @media(prefers-reduced-motion:reduce){.js .ty{visibility:visible}.js .xp{opacity:1;transform:none}.js .xl{clip-path:none}}
 </style>
+<script src="/cookie-consent.js"></script>
 </head>
 <body>
 <!-- Intro "scatto": parte da sola (~4,4 s), non parte con prefers-reduced-motion o con un'ancora (#...) nell'URL -->
@@ -707,7 +708,6 @@ html.snap-on .snap{display:block}
   raf=requestAnimationFrame(tick);
 })();
 </script>
-<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=988821777146088&ev=PageView&noscript=1"></noscript>
 <div class="progress" id="prog"></div>
 <nav><div class="wrap">
   <a class="logo" href="#top">UGC <em>Level Up</em></a>
@@ -879,7 +879,7 @@ html.snap-on .snap{display:block}
 </div></section>
 
 
-<footer><div class="wrap"><div><a href="/privacy/">Privacy e Cookie</a><a href="/termini/">Termini e condizioni</a><a href="/rimborsi/">Rimborsi</a></div><div>© Carlotta Spinelli</div></div></footer>
+<footer><div class="wrap"><div><a href="/privacy/">Privacy e Cookie</a><a href="/termini/">Termini e condizioni</a><a href="/rimborsi/">Rimborsi</a><a href="#cookie-preferenze">Preferenze cookie</a></div><div>© Carlotta Spinelli</div></div></footer>
 <div class="sticky" id="sticky"><a class="btn book wa" href="#">Scrivici su WhatsApp</a></div>
 
 <script src="https://assets.mediadelivery.net/playerjs/player-0.1.0.min.js"></script>
@@ -972,7 +972,7 @@ document.documentElement.classList.add("js");
   var VID=DEFAULT_VIDEO_ID,FROM_AD=false;try{var qv=new URLSearchParams(location.search).get("videoID"),sv=localStorage.getItem("ulu_vid");if(qv&&BUNNY_VIDEOS.hasOwnProperty(qv)){VID=qv;FROM_AD=true;localStorage.setItem("ulu_vid",VID)}else if(sv&&BUNNY_VIDEOS.hasOwnProperty(sv)){VID=sv;FROM_AD=true}}catch(e){}
   var GUID=BUNNY_LIBRARY_ID&&BUNNY_VIDEOS[VID];
   // click id dell'annuncio: lo teniamo anche se la lead cambia pagina o torna prima del form
-  var FBC="";try{var fc=new URLSearchParams(location.search).get("fbclid");if(fc){FBC="fb.1."+Date.now()+"."+fc.slice(0,500);localStorage.setItem("ulu_fbc",FBC)}else{FBC=localStorage.getItem("ulu_fbc")||""}}catch(e){}
+  var FBC="";try{var fc=new URLSearchParams(location.search).get("fbclid");if(fc){FBC="fb.1."+Date.now()+"."+fc.slice(0,500)/* salvato solo col consenso, vedi Meta Pixel */}else{FBC=localStorage.getItem("ulu_fbc")||""}}catch(e){}
   var link="";
   var vf=document.getElementById("vframe");vf.style.setProperty("--ar",VIDEO_RATIO);
   var cv=document.getElementById("campusVid");
@@ -1009,10 +1009,12 @@ document.documentElement.classList.add("js");
     [gate,document.getElementById("vnote")].forEach(function(el){if(el)el.textContent=seen?"":MSG_LOCK})}
   books.forEach(function(a){a.addEventListener("click",function(e){if(!seen){e.preventDefault();vf.scrollIntoView({behavior:"smooth",block:"center"});vf.classList.remove("shake");void vf.offsetWidth;vf.classList.add("shake")}})});
   paint();
-  /* Meta Pixel: codice base + PageView (nessun banner cookie sul sito) */
-  if(META_PIXEL_ID&&!window.fbq){
+  /* Meta Pixel: codice base + PageView, solo dopo il consenso ai cookie di marketing (/cookie-consent.js) */
+  function mkt(){return !!(window.uluConsent&&uluConsent.marketing())}
+  if(META_PIXEL_ID&&window.uluConsent)uluConsent.onMarketing(function(){if(window.fbq)return;
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
-    fbq("init",META_PIXEL_ID);fbq("track","PageView")}
+    fbq("init",META_PIXEL_ID);fbq("track","PageView");
+    if(FBC)try{localStorage.setItem("ulu_fbc",FBC)}catch(e){}});
   /* modale del form */
   var lm=document.getElementById("leadm"),lf=document.getElementById("lform"),lerr=document.getElementById("lerr"),lsend=document.getElementById("lsend");
   var resume=null;   // riprende il video dopo l'invio
@@ -1027,7 +1029,8 @@ document.documentElement.classList.add("js");
   function sendLead(body){
     if(FROM_AD)body.video=VID;if(SRC)body.src=SRC;
     // dati per la Conversions API del portale; i campi vuoti non si mandano
-    var fbp=cookie("_fbp"),fbc=cookie("_fbc")||FBC,eid="";try{eid=crypto.randomUUID()}catch(e){}
+    // fbp/fbc (identificativi Meta) solo con il consenso ai cookie di marketing
+    var ok=mkt(),fbp=ok?cookie("_fbp"):"",fbc=ok?cookie("_fbc")||FBC:"",eid="";try{eid=crypto.randomUUID()}catch(e){}
     if(fbp)body.fbp=fbp;if(fbc)body.fbc=fbc;body.pageUrl=location.href;if(eid)body.eventId=eid;
     return fetch(LEAD_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})
       .then(function(r){
