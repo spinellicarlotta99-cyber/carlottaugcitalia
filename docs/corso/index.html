@@ -760,7 +760,7 @@ html.snap-on .snap{display:block}
           <div class="cbo" role="radiogroup" aria-label="Orario in cui vuoi essere ricontattata">
             <label class="cbp"><input type="radio" name="cbslot" value="1"><span>Mattina <small>8–11</small></span></label>
             <label class="cbp"><input type="radio" name="cbslot" value="2"><span>Pomeriggio <small>11–16</small></span></label>
-            <label class="cbp"><input type="radio" name="cbslot" value="3"><span>Sera <small>16–24</small></span></label>
+            <label class="cbp"><input type="radio" name="cbslot" value="3"><span>Sera <small>16–19</small></span></label>
           </div>
           <button class="btn" id="cbgo" type="button">Richiedi la chiamata</button>
           <p class="cbm" id="cbm" role="status"></p>
@@ -1112,7 +1112,7 @@ document.documentElement.classList.add("js");
   try{if(localStorage.getItem("ulu_end")&&seen)endReveal()}catch(e){}
   function nearEnd(t,d){if(seen&&d&&d-t<=END_SEC)endReveal()}
   /* richiamata: sceglie il turno in cui vuole essere ricontattata, il portale avvisa la setter di quel turno */
-  var CB_NAME={1:"la mattina (8–11)",2:"il pomeriggio (11–16)",3:"la sera (16–24)"},cbgo=document.getElementById("cbgo"),cbm=document.getElementById("cbm");
+  var CB_NAME={1:"la mattina (8–11)",2:"il pomeriggio (11–16)",3:"la sera (16–19)"},cbgo=document.getElementById("cbgo"),cbm=document.getElementById("cbm");
   function cbDone(slot){cbm.textContent="Perfetto! Ti chiamiamo "+CB_NAME[slot]+".";cbgo.disabled=true;cbgo.textContent="Richiesta inviata ✓"}
   try{var cbs=localStorage.getItem("ulu_cb");if(cbs&&CB_NAME[cbs]&&seen){document.querySelector('input[name="cbslot"][value="'+cbs+'"]').checked=true;cbDone(cbs)}}catch(e){}
   cbgo.addEventListener("click",function(){
