@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Quiz: chi è partita come te? | UGC Level Up</title>
+<meta name="description" content="Tre domande per scoprire il caso studio di una corsista di UGC Level Up partita da una situazione simile alla tua.">
+<meta property="og:title" content="Quiz: chi è partita come te? | UGC Level Up">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- More Sugar non è su Google Fonts: per titoli e parole chiave si usa Fredoka -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500&family=Poppins:wght@400;500;700&display=swap">
+<style>
+:root{--pink:#FFBBE5;--yellow:#FCFCC6;--black:#000;--white:#fff;--line:1.5px solid #000;--soft:0 10px 30px rgba(0,0,0,.08);--r:20px;--title:Fredoka,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Poppins,system-ui,sans-serif;font-weight:500;color:#000;background:#fff;line-height:1.55;font-size:16px;overflow-x:hidden}
+h1,h2,h3{font-family:var(--title);font-weight:500;line-height:1.08;letter-spacing:.2px;overflow-wrap:break-word}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid #000;outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#000;color:#fff;font-weight:700;font-size:15px;line-height:1.3;padding:15px 28px;border-radius:999px;text-decoration:none;border:0;text-align:center;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+.sec{padding:64px 0}.sec.pink{background:var(--pink)}.sec.white{background:#fff}
+.eyebrow{font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+.mk{background:linear-gradient(transparent 55%,var(--pink) 55%);padding:0 .12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.pink .mk,.hero .mk{background:linear-gradient(transparent 55%,var(--yellow) 55%)}
+
+/* quiz */
+.quiz{min-height:100vh;min-height:100svh;background:var(--pink);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:36px 16px 56px}
+.brandtag{font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:22px;display:flex;align-items:center;gap:8px}
+.brandtag i{width:7px;height:7px;border-radius:50%;background:#000;display:inline-block}
+.qcard{width:100%;max-width:640px;background:#fff;border:var(--line);border-radius:26px;padding:26px 20px 28px;box-shadow:var(--soft)}
+.steps{display:flex;align-items:center;gap:8px;margin-bottom:22px}
+.dot{flex:none;width:26px;height:26px;border-radius:50%;border:var(--line);display:grid;place-items:center;font-size:12px;font-weight:700;background:#fff;transition:background .3s}
+.dot.cur{background:var(--pink)}
+.dot.done{background:var(--yellow)}
+.dot svg{width:13px;height:13px;display:none}.dot.done svg{display:block}.dot.done span{display:none}
+.bar{flex:1;min-width:12px;height:1.5px;background:#000;opacity:.25}
+.stepl{margin-left:auto;font-size:12px;font-weight:700;white-space:nowrap}
+.q h1{font-size:clamp(28px,7vw,40px);margin-bottom:8px}
+.q h1:focus{outline:none}
+.q p.sub{font-weight:400;font-size:14px;margin-bottom:20px;opacity:.85}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;border:var(--line);border-radius:16px;padding:14px 16px;background:#fff;font-weight:500;font-size:15px;display:flex;gap:12px;align-items:center;transition:background .2s,transform .2s}
+.opt:hover{background:var(--yellow);transform:translateY(-1px)}
+.opt.sel{background:var(--pink)}
+.opt:disabled{cursor:default}
+.opt .k{flex:none;width:26px;height:26px;border-radius:50%;border:var(--line);display:grid;place-items:center;font-size:12px;font-weight:700;background:#fff}
+.fadein{animation:fi .45s ease both}
+@keyframes fi{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.load{text-align:center;padding:30px 6px}
+.load h2{font-size:clamp(26px,6vw,34px);margin-bottom:18px}
+.chk{list-style:none;display:inline-grid;gap:10px;text-align:left;font-size:14px}
+.chk li{display:flex;gap:10px;align-items:center;opacity:.25;transition:opacity .4s}
+.chk li.on{opacity:1}
+.chk li span{flex:none;width:22px;height:22px;border-radius:50%;border:var(--line);display:grid;place-items:center;background:#fff;transition:background .4s}
+.chk li.on span{background:var(--yellow)}
+.chk svg{width:12px;height:12px}
+
+/* caso studio */
+.res[hidden],.quiz[hidden]{display:none}
+.hero{padding:56px 0 48px;background:var(--pink)}
+.hero .wrap{display:grid;gap:28px}
+.hero h1{font-size:clamp(34px,9vw,60px);margin-bottom:14px}
+.hero h1:focus{outline:none}
+.hero .lead{font-size:clamp(15px,2.2vw,18px);max-width:560px}
+.badge{display:inline-flex;gap:8px;align-items:center;border:var(--line);border-radius:999px;padding:6px 14px;font-size:12px;font-weight:700;background:#fff;margin-bottom:16px;max-width:100%}
+.person{display:flex;align-items:center;gap:14px;background:#fff;border:var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--soft)}
+.av{flex:none;width:58px;height:58px;border-radius:50%;border:var(--line);background:var(--yellow);display:grid;place-items:center;font-family:var(--title);font-weight:500;font-size:24px}
+.person small{display:block;font-weight:400;font-size:13px}
+.person strong{font-size:16px}
+@media(min-width:820px){.hero .wrap{grid-template-columns:1.35fr .8fr;align-items:center}}
+
+h2.t{font-size:clamp(28px,6.4vw,44px);margin-bottom:10px}
+.intro{font-weight:400;max-width:560px;margin-bottom:30px}
+.ba{display:grid;gap:14px;align-items:stretch}
+.card{border:var(--line);border-radius:var(--r);padding:22px 20px;background:var(--pink)}
+.card.after{background:#fff;box-shadow:var(--soft)}
+.card h3{font-size:24px;margin-bottom:12px;display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.card h3 small{font-family:Poppins,sans-serif;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border:var(--line);border-radius:999px;padding:3px 10px;background:#fff}
+.card ul{list-style:none;display:grid;gap:11px}
+.card li{display:flex;gap:11px;align-items:flex-start;font-size:15px}
+.ic{flex:none;width:24px;height:24px;border-radius:50%;border:var(--line);background:var(--yellow);display:grid;place-items:center;margin-top:1px}
+.ic svg{width:12px;height:12px}
+.ic.big{width:34px;height:34px}
+.arrow{display:grid;place-items:center}
+.arrow span{width:44px;height:44px;border-radius:50%;border:var(--line);background:var(--yellow);display:grid;place-items:center}
+.arrow svg{transform:rotate(90deg)}
+@media(min-width:820px){.ba{grid-template-columns:1fr 44px 1fr}.arrow{display:grid;place-items:center}.arrow svg{transform:none}}
+
+.tl{position:relative;display:grid;gap:16px;padding-left:34px}
+.tl::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:1.5px;background:#000}
+.sc{position:relative;background:#fff;border:var(--line);border-radius:var(--r);padding:16px 18px}
+.sc::before{content:"";position:absolute;left:-30px;top:20px;width:15px;height:15px;border-radius:50%;border:var(--line);background:var(--yellow)}
+.sc small{font-weight:700;font-size:11px;letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:3px}
+.sc h3{font-size:22px;margin-bottom:4px}
+.sc p{font-size:14.5px;font-weight:400}
+
+.stats{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+.stat{border:var(--line);border-radius:var(--r);padding:20px 14px;background:var(--pink);text-align:center;min-width:0}
+.stat b{display:block;font-family:var(--title);font-weight:500;font-size:clamp(24px,6.4vw,40px);line-height:1.1;margin-bottom:6px;overflow-wrap:break-word}
+.stat span{font-size:13px;font-weight:400;display:block}
+@media(min-width:820px){.stats{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}}
+
+.help{display:grid;gap:14px}
+.hp{background:#fff;border:var(--line);border-radius:var(--r);padding:20px;display:flex;gap:14px}
+.hp h3{font-size:21px;margin-bottom:4px}.hp p{font-size:14.5px;font-weight:400}
+@media(min-width:820px){.help{grid-template-columns:repeat(3,1fr)}.hp{flex-direction:column}}
+.voice{margin-top:26px;border:var(--line);border-radius:var(--r);background:var(--yellow);padding:20px}
+.voice b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+
+.vid{position:relative;border:var(--line);border-radius:var(--r);background:var(--pink);aspect-ratio:9/12;width:100%;max-width:340px;margin:0 auto;overflow:hidden;display:grid;place-items:center;text-align:center;padding:20px}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.play{width:68px;height:68px;border-radius:50%;background:#000;display:grid;place-items:center;margin:0 auto 12px;transition:transform .2s}
+.play:hover{transform:scale(1.05)}
+.play svg{width:24px;height:24px;margin-left:4px}
+.vidwrap{display:grid;gap:24px;align-items:center}
+@media(min-width:820px){.vidwrap{grid-template-columns:340px 1fr;gap:48px}.vid{margin:0}}
+
+.cta{text-align:center}
+.cta h2{margin-bottom:12px}.cta p{max-width:560px;margin:0 auto 24px;font-weight:400}
+.cta .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.fine{margin-top:22px;font-size:12px;font-weight:400;opacity:.75;max-width:560px;margin-inline:auto}
+
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+<script src="/cookie-consent.js"></script>
+</head>
+<body>
+<main>
+<section class="quiz" id="quizSec" aria-label="Quiz">
+  <div class="brandtag"><i></i>UGC Level Up<i></i></div>
+  <div class="qcard" id="qcard" aria-live="polite"></div>
+</section>
+<div class="res" id="res" hidden></div>
+</main>
+
+<script src="dati.js"></script>
+<script>
+(function(){
+var D=window.QUIZ, QS=D.domande, C=D.casi;
+var CK='<svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+var $=function(s,r){return (r||document).querySelector(s)};
+var qcard=$('#qcard'),res=$('#res'),quizSec=$('#quizSec');
+var ans=[],step=0,rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches,timers=[];
+
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+// evidenzia la parola chiave nel titolo (solo la prima volta che compare)
+function mark(t,k){t=esc(t);if(!k)return t;k=esc(k);var i=t.indexOf(k);return i<0?t:t.slice(0,i)+'<span class="mk">'+k+'</span>'+t.slice(i+k.length)}
+// 1800 -> "1.800"
+function num(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+function later(fn,ms){timers.push(setTimeout(fn,rm?0:ms))}
+
+/* ---- quiz ---- */
+function steps(cur){
+  var h='<div class="steps" role="img" aria-label="Domanda '+Math.min(cur+1,3)+' di 3">';
+  for(var i=0;i<3;i++){
+    var c=i<cur?'done':(i===cur?'cur':'');
+    h+='<div class="dot '+c+'">'+CK+'<span>'+(i+1)+'</span></div>'+(i<2?'<div class="bar"></div>':'');
+  }
+  return h+'<div class="stepl" aria-hidden="true">'+(cur<3?'Domanda '+(cur+1)+' di 3':'Fatto')+'</div></div>';
+}
+function showQ(focus){
+  var q=QS[step];
+  var h=steps(step)+'<div class="q fadein"><h1 tabindex="-1">'+esc(q.titolo)+'</h1><p class="sub">'+esc(q.sottotitolo)+'</p><div class="opts">';
+  q.risposte.forEach(function(o,i){h+='<button type="button" class="opt" data-k="'+esc(o[1])+'"><span class="k" aria-hidden="true">'+'ABCD'[i]+'</span><span>'+esc(o[0])+'</span></button>'});
+  qcard.innerHTML=h+'</div></div>';
+  if(focus)$('h1',qcard).focus({preventScroll:true});
+  qcard.querySelectorAll('.opt').forEach(function(b){b.addEventListener('click',function(){
+    b.classList.add('sel');b.setAttribute('aria-pressed','true');ans[step]=b.getAttribute('data-k');
+    qcard.querySelectorAll('.opt').forEach(function(x){x.disabled=true});
+    later(function(){step++;if(step<QS.length)showQ(true);else finish()},400);
+  })});
+}
+// vince il punteggio più alto; a parità la categoria scelta alla domanda 1
+function pick(){
+  var sc={};
+  ans.forEach(function(a,i){sc[a]=(sc[a]||0)+(QS[i].peso||1)});
+  var best=ans[0],m=sc[best];
+  Object.keys(sc).forEach(function(k){if(sc[k]>m){m=sc[k];best=k}});
+  return best;
+}
+function finish(){
+  qcard.innerHTML=steps(3)+'<div class="load fadein"><h2>Cerco chi è partita come te…</h2><ul class="chk">'+
+    '<li><span>'+CK+'</span>Leggo le tue risposte</li><li><span>'+CK+'</span>Confronto i punti di partenza</li><li><span>'+CK+'</span>Trovo il caso più vicino al tuo</li></ul></div>';
+  qcard.querySelectorAll('.chk li').forEach(function(li,i){later(function(){li.classList.add('on')},(i+1)*480)});
+  later(function(){showCase(pick())},2000);
+}
+
+/* ---- caso studio ---- */
+function list(a){return '<ul>'+a.map(function(t){return '<li><span class="ic">'+CK+'</span><span>'+esc(t)+'</span></li>'}).join('')+'</ul>'}
+function stat(s){
+  // spazio unificatore tra numero e unità, così "5.000 €" non va a capo
+  var pre=s.prefisso||'',suf=(s.suffisso||'').replace(/^ /,'\u00a0');
+  if(s.valore==null)return '<div class="stat rv"><b>'+esc(s.testo)+'</b><span>'+esc(s.etichetta)+'</span></div>';
+  // il valore finale è nel testo per i lettori di schermo; il conteggio è solo visivo
+  return '<div class="stat rv"><b data-n="'+s.valore+'" data-pre="'+esc(pre)+'" data-suf="'+esc(suf)+'" aria-label="'+esc(pre+num(s.valore)+suf)+'">'+esc(pre+(rm?num(s.valore):'0')+suf)+'</b><span>'+esc(s.etichetta)+'</span></div>';
+}
+function showCase(id){
+  var d=C[id];if(!d)return;
+  var h='';
+  h+='<section class="hero"><div class="wrap"><div><div class="badge">Il tuo punto di partenza · '+esc(d.categoria)+'</div><h1 tabindex="-1">'+mark(d.titolo,d.parolaChiave)+'</h1><p class="lead">'+esc(d.apertura)+'</p></div>'+
+    '<div class="person"><div class="av" aria-hidden="true">'+esc(d.nome.charAt(0))+'</div><div><strong>'+esc(d.nome)+'</strong><small>'+esc(d.ruolo)+'</small></div></div></div></section>';
+  h+='<section class="sec white"><div class="wrap"><div class="eyebrow">Prima e dopo</div><h2 class="t">Da dove è partita, dove è <span class="mk">arrivata</span></h2><p class="intro">Il confronto tra la sua situazione di partenza e quella di oggi, raccontato da lei.</p>'+
+    '<div class="ba rv"><div class="card"><h3>Prima <small>Punto di partenza</small></h3>'+list(d.prima)+'</div>'+
+    '<div class="arrow" aria-hidden="true"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>'+
+    '<div class="card after"><h3>Oggi <small>Risultato</small></h3>'+list(d.oggi)+'</div></div></div></section>';
+  h+='<section class="sec pink"><div class="wrap"><div class="eyebrow">La sua storia, scena per scena</div><h2 class="t">Il percorso, <span class="mk">passo dopo passo</span></h2><p class="intro">Non è successo da un giorno all’altro. Ecco i passaggi che l’hanno portata fin qui.</p><div class="tl">'+
+    d.timeline.map(function(s){return '<div class="sc rv"><small>'+esc(s[0])+'</small><h3>'+esc(s[1])+'</h3><p>'+esc(s[2])+'</p></div>'}).join('')+'</div></div></section>';
+  h+='<section class="sec white"><div class="wrap"><div class="eyebrow">I numeri</div><h2 class="t">Cosa è <span class="mk">cambiato</span></h2><p class="intro">Solo i dati che ha raccontato lei nella sua testimonianza.</p><div class="stats">'+
+    d.numeri.map(stat).join('')+'</div></div></section>';
+  h+='<section class="sec pink"><div class="wrap"><div class="eyebrow">Il ruolo del percorso</div><h2 class="t">Come l’ha aiutata <span class="mk">Carlotta</span></h2><p class="intro">Tre cose che, secondo lei, hanno fatto la differenza.</p><div class="help">'+
+    d.aiuto.map(function(x){return '<div class="hp rv"><span class="ic big">'+CK+'</span><div><h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p></div></div>'}).join('')+'</div>'+
+    (d.altraVoce?'<div class="voice rv"><b>'+esc(d.altraVoce.titolo)+'</b><p>'+esc(d.altraVoce.testo)+'</p></div>':'')+'</div></section>';
+  h+='<section class="sec white"><div class="wrap vidwrap"><div class="vid" id="vid"><div><button type="button" class="play" id="playBtn" aria-label="Guarda la testimonianza di '+esc(d.nome)+'"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></button><b>Guarda la sua testimonianza</b></div></div>'+
+    '<div><div class="eyebrow">Dalle sue parole</div><h2 class="t">La sua storia, <span class="mk">in video</span></h2><p class="intro" style="margin-bottom:0">Guarda come la racconta lei, con le sue parole.</p></div></div></section>';
+  h+='<section class="sec pink"><div class="wrap cta"><div class="eyebrow">E adesso?</div><h2 class="t">Se è partita da qui e ci è arrivata, <span class="mk">puoi farlo anche tu</span></h2><p>'+esc(d.chiusura)+'</p><div class="row"><a class="btn" id="info" href="'+esc(D.linkInfo)+'">Richiedi maggiori informazioni</a><button type="button" class="btn" id="again">Rifai il quiz</button></div><p class="fine">I risultati sono quelli raccontati da lei nella sua testimonianza e cambiano da persona a persona.</p></div></section>';
+  res.innerHTML=h;quizSec.hidden=true;res.hidden=false;
+  window.scrollTo(0,0);
+  $('.hero h1',res).focus({preventScroll:true});
+  $('#again').onclick=reset;
+  // il lettore Bunny si carica solo al click
+  $('#playBtn').onclick=function(){
+    var v=$('#vid'),f=document.createElement('iframe');
+    f.src='https://iframe.mediadelivery.net/embed/'+encodeURIComponent(D.bunnyLibrary)+'/'+encodeURIComponent(d.videoId)+'?autoplay=true&preload=true';
+    f.allow='autoplay; fullscreen; picture-in-picture';f.setAttribute('allowfullscreen','');f.title='Testimonianza di '+d.nome;
+    v.innerHTML='';v.appendChild(f);
+  };
+  observe();
+}
+function reset(){
+  timers.forEach(clearTimeout);timers=[];ans=[];step=0;
+  res.hidden=true;res.innerHTML='';quizSec.hidden=false;window.scrollTo(0,0);showQ(true);
+}
+
+/* ---- comparsa allo scroll e contatori ---- */
+function count(el){
+  var n=+el.getAttribute('data-n'),pre=el.getAttribute('data-pre')||'',suf=el.getAttribute('data-suf')||'';
+  if(rm){el.textContent=pre+num(n)+suf;return}
+  var t0=null,T=1000;
+  function f(t){if(!t0)t0=t;var p=Math.min((t-t0)/T,1),e=1-Math.pow(1-p,3);el.textContent=pre+num(n*e)+suf;if(p<1)requestAnimationFrame(f)}
+  requestAnimationFrame(f);
+}
+function observe(){
+  var els=res.querySelectorAll('.rv');
+  function show(e){e.classList.add('in');var b=e.querySelector('b[data-n]');if(b)count(b)}
+  if(rm||!('IntersectionObserver' in window)){els.forEach(show);return}
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){show(x.target);io.unobserve(x.target)}})},{threshold:.15});
+  els.forEach(function(e){io.observe(e)});
+}
+
+/* solo in locale, per controllare i casi: /quiz/?caso=ufficio | scoraggiata | gia | travel */
+var dev=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&new URLSearchParams(location.search).get('caso');
+if(dev&&C[dev])showCase(dev);else showQ(false);
+})();
+</script>
+</body>
+</html>
