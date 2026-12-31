@@ -6,8 +6,9 @@
    - numeri: con "valore" il numero conta da 0 quando entra in vista; con "testo" resta fisso */
 window.QUIZ = {
 
-  /* Pulsante "Richiedi maggiori informazioni": link o WhatsApp (es. "https://wa.me/39..."). Ora è un segnaposto. */
-  linkInfo: "#",
+  /* Pulsante "Richiedi maggiori informazioni": stesso WhatsApp di /corso (WA_NUMBER), messaggio sul quiz.
+     Testo: "Ciao! Ho appena fatto il quiz di UGC Level Up e vorrei saperne di più sul percorso e sulla call gratuita." */
+  linkInfo: "https://wa.me/393287276998?text=Ciao%21%20Ho%20appena%20fatto%20il%20quiz%20di%20UGC%20Level%20Up%20e%20vorrei%20saperne%20di%20pi%C3%B9%20sul%20percorso%20e%20sulla%20call%20gratuita.",
 
   /* Libreria Bunny Stream dei video delle testimonianze */
   bunnyLibrary: "763554",
